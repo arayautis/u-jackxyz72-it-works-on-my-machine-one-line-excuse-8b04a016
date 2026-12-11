@@ -34,6 +34,9 @@ def main() -> None:
     if "\n" in text or "\r" in text:
         print("error: entry must be a single line", file=sys.stderr)
         sys.exit(1)
+    if text != text.strip():
+        print("error: entry must not start or end with whitespace", file=sys.stderr)
+        sys.exit(1)
 
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
